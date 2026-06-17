@@ -23,6 +23,7 @@ dependencies:
   path: ^1.8.0
   riverpod: ^3.0.0
   stack_trace: ^1.11.1
+  sqlite_sync: ^1.0.20
 
 dev_dependencies:
   flutter_test:

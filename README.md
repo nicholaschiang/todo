@@ -1,6 +1,6 @@
 # app
 
-A cross-platform todo app using drift for local persistence.
+A cross-platform todo app using [`drift`](https://drift.simonbinder.eu/) for local persistence and [`sqlite-sync`](https://github.com/sqliteai/sqlite-sync) to sync that local SQLite database with backing cloud storage for cross device and multiplayer functionality.
 
 ## Supported platforms
 

@@ -16,13 +16,14 @@ class CategoriesDrawer extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           DrawerHeader(
-            decoration: const BoxDecoration(color: Colors.orange),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary,
+            ),
             child: Text(
               'Todo-List Demo with drift',
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(color: Colors.white),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
             ),
           ),
           Flexible(
@@ -31,7 +32,10 @@ class CategoriesDrawer extends ConsumerWidget {
               builder: (context, snapshot) {
                 final categories = snapshot.data ?? <CategoryWithCount>[];
 
-                return ListView.builder(
+                return ListView.separated(
+                  separatorBuilder: (context, index) {
+                    return const SizedBox(height: 8);
+                  },
                   itemBuilder: (context, index) {
                     return _CategoryDrawerEntry(entry: categories[index]);
                   },
@@ -71,11 +75,9 @@ class _CategoryDrawerEntry extends ConsumerWidget {
             onTap: () async {
               final newColor = await _selectColor(context, category.color);
               if (newColor != null) {
-                final update = ref
-                    .read(AppDatabase.provider)
-                    .categories
-                    .update()
-                  ..whereSamePrimaryKey(category);
+                final update =
+                    ref.read(AppDatabase.provider).categories.update()
+                      ..whereSamePrimaryKey(category);
                 await update.write(CategoriesCompanion(color: Value(newColor)));
               }
             },
@@ -88,14 +90,7 @@ class _CategoryDrawerEntry extends ConsumerWidget {
             ),
           ),
         ),
-      Text(
-        title,
-        style: TextStyle(
-          fontWeight: FontWeight.bold,
-          color:
-              isActive ? Theme.of(context).colorScheme.secondary : Colors.black,
-        ),
-      ),
+      Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
       Padding(
         padding: const EdgeInsets.all(8),
         child: Text('${entry.count} entries'),
@@ -127,8 +122,10 @@ class _CategoryDrawerEntry extends ConsumerWidget {
                       onPressed: () {
                         Navigator.pop(context, true);
                       },
-                      child: const Text('Delete',
-                          style: TextStyle(color: Colors.red)),
+                      child: const Text(
+                        'Delete',
+                        style: TextStyle(color: Colors.red),
+                      ),
                     ),
                   ],
                 );
@@ -148,10 +145,12 @@ class _CategoryDrawerEntry extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Material(
         color: isActive
-            // ignore: deprecated_member_use
-            ? Colors.orangeAccent.withOpacity(0.3)
+            ? Theme.of(
+                context,
+              ).colorScheme.primary.withAlpha(Color.getAlphaFromOpacity(0.3))
             : Colors.transparent,
         borderRadius: BorderRadius.circular(8),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () {
             ref.read(activeCategory.notifier).state = category;
@@ -159,9 +158,7 @@ class _CategoryDrawerEntry extends ConsumerWidget {
           },
           child: Padding(
             padding: const EdgeInsets.all(8),
-            child: Row(
-              children: rowContent,
-            ),
+            child: Row(children: rowContent),
           ),
         ),
       ),

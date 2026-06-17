@@ -39,10 +39,8 @@ class MyApp extends StatelessWidget {
     return ProviderScope(
       child: MaterialApp.router(
         title: 'Drift Todos',
-        theme: ThemeData(
-          primarySwatch: Colors.amber,
-          typography: Typography.material2018(),
-        ),
+        darkTheme: ThemeData.dark(),
+        themeMode: ThemeMode.dark,
         routerConfig: _router,
       ),
     );
